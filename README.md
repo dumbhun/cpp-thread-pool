@@ -1,15 +1,21 @@
-# C++17 Multi-Threaded Task Pool
+# C++17 Thread Pool
 
-A high-performance, custom Thread Pool implemented in modern C++ to manage concurrent execution of tasks without the overhead of continuous thread creation.
+A simple C++17 thread pool that runs submitted tasks using a fixed number of worker threads. Tasks are stored in a shared queue and processed concurrently.
 
-## Core Features
-* **Efficient Synchronization:** Utilizes `std::mutex` and `std::condition_variable` to safely manage the task queue and prevent race conditions.
-* **Smart Thread Lifecycle:** Threads are put to sleep when idle to conserve CPU resources and woke up via notifications when new tasks arrive.
-* **Modern C++ Semantics:** Built using `std::future`, `std::packaged_task`, and lambda expressions to handle tasks returning various data types.
+## Features
 
-## How to Run
-Compiled using `clang++` with C++17 standards on macOS:
-\`\`\`bash
+- **Worker Threads:** Creates a fixed set of worker threads when the pool is initialized.
+- **Task Queue:** Stores submitted tasks in a queue until a worker is available.
+- **Thread-Safe Scheduling:** Uses `std::mutex` to protect the task queue.
+- **Efficient Waiting:** Uses `std::condition_variable` so idle workers wait for new tasks instead of continuously checking the queue.
+- **Graceful Shutdown:** Signals workers to stop and joins them when the pool is destroyed, allowing queued tasks to finish.
+
+## How to Build and Run
+
+Requires a C++17-compatible compiler.
+
+On macOS, from the directory containing `main.cpp`:
+
+```bash
 clang++ -std=c++17 -pthread main.cpp -o pool
 ./pool
-\`\`\`
